@@ -182,6 +182,12 @@ handled over TLS. This is different to STARTTLS which requires the initial conne
 Note that this option disables STARTTLS and may reduce client compatibility.
 {{< /option >}}
 
+{{< option flag="smtp-tls-session-tickets" env="MP_SMTP_TLS_SESSION_TICKETS" default="false" >}}
+Send TLS session tickets to SMTP clients (STARTTLS and SSL/TLS), so they can resume TLS sessions instead of doing a full handshake on every connection.
+They are off by default because some clients, such as Microsoft's outbound mail servers (Exchange Online and Azure Communication Services Email),
+abort a TLS 1.3 handshake when the session ticket arrives before they have sent their Finished message, and then deliver without encryption.
+{{< /option >}}
+
 {{< option flag="smtp-auth-allow-insecure" env="MP_SMTP_AUTH_ALLOW_INSECURE" default="false" >}}
 Typically either STARTTLS or TLS is enforced for all SMTP authentication. This option allows insecure PLAIN & LOGIN SMTP authentication when using STARTTLS.
 {{< /option >}}
