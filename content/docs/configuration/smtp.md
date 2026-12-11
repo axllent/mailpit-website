@@ -29,7 +29,7 @@ This option allows for both plain text and STARTTLS, providing the most flexibil
 
 If you **require** the client to use STARTTLS, you can add the `--smtp-require-starttls` (env: `MP_SMTP_REQUIRE_STARTTLS=true`).
 
-Mailpit does not send TLS session tickets, as some clients (such as Microsoft's outbound mail servers) abort the TLS handshake when they receive one,
+Mailpit does not send TLS session tickets (for both STARTTLS and SSL/TLS), as some clients (such as Microsoft's outbound mail servers) have been reported to abort the TLS handshake when they receive one,
 and then deliver without encryption. Clients therefore do a full TLS handshake on every connection.
 To send session tickets, add `--smtp-tls-session-tickets` (env: `MP_SMTP_TLS_SESSION_TICKETS=true`).
 
