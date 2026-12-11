@@ -119,8 +119,9 @@ createApp({
 					this.loaded = true;
 					const options = {
 						includeScore: true,
-						distance: 10000,
-						threshold: 0.5,
+						ignoreLocation: true,
+						ignoreFieldNorm: true,
+						threshold: 0.3,
 						keys: ["title", "keywords", "description", "body"],
 					};
 
