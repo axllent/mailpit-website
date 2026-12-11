@@ -1,7 +1,7 @@
 ---
 title: API (v1)
 weight: 8
-description: Mailpit API documentation and Swagger/OpenAPI 2.0 file
+description: Mailpit API documentation and OpenAPI 3.1 file
 ---
 
 Mailpit provides a simple REST API to access, search and delete stored messages.
@@ -24,5 +24,7 @@ You can also view the **interactive** API documentation directly within Mailpit 
 {{< /tip >}}
 
 {{< tip >}}
-The auto-generated Mailpit Swagger 2.0 file (aka OpenAPI 2.0) can be found [here](https://raw.githubusercontent.com/axllent/mailpit/master/server/ui/api/v1/swagger.json).
+The auto-generated Mailpit OpenAPI 3.1 file can be found [here](https://raw.githubusercontent.com/axllent/mailpit/master/server/ui/api/v1/openapi.json).
+It is also served by Mailpit itself at `/api/v1/openapi.json` (eg: `http://localhost:8025/api/v1/openapi.json`).
+The previous `/api/v1/swagger.json` URL remains as an alias, but it now returns this OpenAPI 3.1 file instead of the former Swagger 2.0 (OpenAPI 2.0) one.
 {{< /tip >}}
