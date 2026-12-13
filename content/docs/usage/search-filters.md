@@ -52,7 +52,9 @@ The timezone identifier can be changed in the Mailpit web UI settings.
 
 The `after:` date is inclusive and the `before:` date is exclusive, so a message dated exactly at the given date and time matches `after:` but not `before:`. A date without a time is treated as midnight at the start of that day, so `before:2024/04/01` matches messages up to the end of 31 March 2024, and `after:2024/04/01` matches messages from the start of 1 April 2024. The negated forms are the exact opposite: `!before:<date>` is equivalent to `after:<date>`, and `!after:<date>` is equivalent to `before:<date>`.
 
-Invalid date formats are ignored and logged in the Mailpit log.
+A search with a date which cannot be understood, or with an invalid timezone identifier, returns an error rather than ignoring the date, so it never matches (or deletes) more messages than you asked for.
+
+Deleting or marking the messages of a search, and [tag filters](../tagging/#tag-filters), also need the search to have something to search for: a search such as `subject:` (with nothing after it) or `,` returns an error instead of matching every message.
 
 ## Search casing
 
