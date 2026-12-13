@@ -66,7 +66,7 @@ This means that, by default, SMTP authentication must be configured together wit
 For testing purposes, Mailpit does include a `--smtp-auth-allow-insecure` flag (@env: `MP_SMTP_AUTH_ALLOW_INSECURE=true`) to allow SMTP authentication over a plain text connection (i.e., not encrypted).
 
 {{< tip >}}
-For testing purposes, Mailpit also allows you to accept any username and password (or none) by using the `--smtp-auth-accept-any` flag. This will literally accept any username and password (or none).
+For testing purposes, Mailpit also allows you to accept any username and password (or none) by using the `--smtp-auth-accept-any` flag. This will literally accept any username and password (or none). As above, a username and password are only accepted over an encrypted connection (after STARTTLS, or with SSL/TLS), unless `--smtp-auth-allow-insecure` is also set. Messages can still be sent without logging in.
 {{< /tip >}}
 
 ### Passwords via environment

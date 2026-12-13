@@ -37,6 +37,8 @@ Each message is stored as a separate file (plain text), and existing messages in
 
 Existing dumps are only appended to, and no messages are ever deleted from either the Mailpit database or the local backup folder.
 
+Message files are created readable by your user only, as is the output folder if Mailpit creates it (an existing folder keeps its permissions). Anything in the folder that has a message's file name but is not a regular file, such as a symlink, is never written to: it is reported as an error and left as it is.
+
 Please note that there is a default limit of 50MB for the total size of messages to be dumped, which can be overridden by passing the `--max-message-size <MB>` flag.
 This is both a security measure, as well as an optional feature to allow you to exclude very large messages.
 
