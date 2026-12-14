@@ -10,9 +10,9 @@ This assumes Mailpit is running, and is listening on port 1025 (default).
 Create a text file `email.txt` with the following contents.
 
 ```text
-From: sender@example.com
-To: recipient@example.com
-Subject: Email Subject
+From: jack@ussa.com
+To: abc569508@gmail.com.com
+Subject: test
 
 This is the body of the email.
 It can contain multiple lines of text.
@@ -54,12 +54,12 @@ You can also send an email directly to Mailpit using telnet:
 ```shell
 {
   echo "EHLO localhost"
-  echo "MAIL FROM: <from@example.com>"
-  echo "RCPT TO: <recipient@example.com>"
+  echo "MAIL FROM: <jack@ussa.com>"
+  echo "RCPT TO: <abc569508@gmail.com.com>"
   echo "DATA"
-  echo "From: <from@example.com>"
-  echo "To: <recipient@example.com>"
-  echo "Subject: Your Subject"
+  echo "From: <jack@ussa.com>"
+  echo "To: <abc569508@gmail.com.com>"
+  echo "Subject: test
   echo ""
   echo "Your message body"
   echo "."
